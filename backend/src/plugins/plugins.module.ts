@@ -1,5 +1,5 @@
-import { resolve } from 'node:path';
 import { Module } from '@nestjs/common';
+import { getEnv } from '../config/env.ts';
 import { DatabaseModule } from '../database/database.module.ts';
 import { EventBusService } from '../events/event-bus.service.ts';
 import { PluginContextService } from './context/plugin-context.service.ts';
@@ -29,7 +29,7 @@ import { PrismaPluginRecordsRepository } from './repositories/prisma/prisma-plug
     PluginGatewayService,
     {
       provide: PluginLoaderService,
-      useFactory: () => new PluginLoaderService(resolve('../plugins')),
+      useFactory: () => new PluginLoaderService(getEnv().pluginsDir),
     },
     // Ports and adapters: only this file connects the services to Prisma.
     { provide: InstalledPluginsRepository, useClass: PrismaInstalledPluginsRepository },
