@@ -1,4 +1,4 @@
-import { Controller, Get, HttpCode, Param, Post } from '@nestjs/common';
+import { Controller, Delete, Get, HttpCode, Param, Post } from '@nestjs/common';
 import type { PluginSummary } from '@platform/contract';
 import { PluginLifecycleService } from '../lifecycle/plugin-lifecycle.service.ts';
 import { PluginRegistryService } from '../registry/plugin-registry.service.ts';
@@ -20,5 +20,10 @@ export class PluginsController {
   @HttpCode(200)
   async install(@Param('id') id: string): Promise<PluginSummary> {
     return toPluginSummary(await this.lifecycle.install(id));
+  }
+
+  @Delete(':id')
+  async uninstall(@Param('id') id: string): Promise<PluginSummary> {
+    return toPluginSummary(await this.lifecycle.uninstall(id));
   }
 }

@@ -20,4 +20,15 @@ export class PluginLifecycleService {
     plugin.status = 'disabled';
     return plugin;
   }
+
+  // This also deletes the data of the plugin (cascade in schema.prisma).
+  async uninstall(id: string): Promise<RegisteredPlugin> {
+    const plugin = this.registry.getOrThrow(id);
+    if (plugin.status === 'available') {
+      throw new ConflictException(`Install "${id}" first`);
+    }
+    await this.installedPlugins.delete(id);
+    plugin.status = 'available';
+    return plugin;
+  }
 }
