@@ -4,10 +4,12 @@
   "private": true,
   "workspaces": [
     "contract",
-    "backend"
+    "backend",
+    "frontend"
   ],
   "allowScripts": {
     "prisma@7.10.1": true,
-    "@prisma/engines@7.10.1": true
+    "@prisma/engines@7.10.1": true,
+    "fsevents": false
   }
 }
