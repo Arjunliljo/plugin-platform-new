@@ -3,7 +3,9 @@ import { Module } from '@nestjs/common';
 import { DatabaseModule } from '../database/database.module.ts';
 import { EventBusService } from '../events/event-bus.service.ts';
 import { PluginContextService } from './context/plugin-context.service.ts';
+import { PluginGatewayController } from './controllers/plugin-gateway.controller.ts';
 import { PluginsController } from './controllers/plugins.controller.ts';
+import { PluginGatewayService } from './gateway/plugin-gateway.service.ts';
 import { PluginActivatorService } from './lifecycle/plugin-activator.service.ts';
 import { PluginLifecycleService } from './lifecycle/plugin-lifecycle.service.ts';
 import { PluginStartupService } from './lifecycle/plugin-startup.service.ts';
@@ -16,7 +18,7 @@ import { PrismaPluginRecordsRepository } from './repositories/prisma/prisma-plug
 
 @Module({
   imports: [DatabaseModule],
-  controllers: [PluginsController],
+  controllers: [PluginsController, PluginGatewayController],
   providers: [
     EventBusService,
     PluginRegistryService,
@@ -24,6 +26,7 @@ import { PrismaPluginRecordsRepository } from './repositories/prisma/prisma-plug
     PluginActivatorService,
     PluginLifecycleService,
     PluginStartupService,
+    PluginGatewayService,
     {
       provide: PluginLoaderService,
       useFactory: () => new PluginLoaderService(resolve('../plugins')),
