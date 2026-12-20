@@ -14,6 +14,7 @@ export class PluginRegistryService {
       status: 'available',
       lastError: null,
       running: null,
+      lastChange: Promise.resolve(),
     };
     this.plugins.set(manifest.id, plugin);
     return plugin;

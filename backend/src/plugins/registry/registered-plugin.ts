@@ -11,6 +11,8 @@ export interface RegisteredPlugin {
   lastError: string | null;
   // null while the plugin is not enabled
   running: RunningPlugin | null;
+  // see run-in-order.ts
+  lastChange: Promise<unknown>;
 }
 
 // The code of a plugin, loaded into memory, and what the host gives it.
