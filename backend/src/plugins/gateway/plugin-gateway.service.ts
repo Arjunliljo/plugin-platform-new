@@ -1,6 +1,7 @@
 import { Injectable } from '@nestjs/common';
 import type { PluginRequest } from '@platform/contract';
 import { AppError } from '../../common/errors/app-error.ts';
+import { runSafely } from '../isolation/run-safely.ts';
 import { PluginRegistryService } from '../registry/plugin-registry.service.ts';
 import { findRoute } from './find-route.ts';
 
@@ -14,7 +15,8 @@ export class PluginGatewayService {
     path: string,
     request: PluginRequest,
   ): Promise<unknown> {
-    const { running } = this.registry.getOrThrow(pluginId);
+    const plugin = this.registry.getOrThrow(pluginId);
+    const { running } = plugin;
     if (!running) {
       throw new AppError(409, 'PLUGIN_NOT_ENABLED', `The plugin "${pluginId}" is not enabled`);
     }
@@ -24,6 +26,6 @@ export class PluginGatewayService {
       throw new AppError(404, 'ROUTE_NOT_FOUND', `"${pluginId}" has no route ${method} ${path}`);
     }
 
-    return route.handler(request, running.context);
+    return runSafely(plugin, `${method} ${path}`, () => route.handler(request, running.context));
   }
 }
