@@ -2,6 +2,7 @@ import { resolve } from 'node:path';
 import { Module } from '@nestjs/common';
 import { DatabaseModule } from '../database/database.module.ts';
 import { PluginsController } from './controllers/plugins.controller.ts';
+import { PluginActivatorService } from './lifecycle/plugin-activator.service.ts';
 import { PluginLifecycleService } from './lifecycle/plugin-lifecycle.service.ts';
 import { PluginStartupService } from './lifecycle/plugin-startup.service.ts';
 import { PluginLoaderService } from './loader/plugin-loader.service.ts';
@@ -14,6 +15,7 @@ import { PrismaInstalledPluginsRepository } from './repositories/prisma/prisma-i
   controllers: [PluginsController],
   providers: [
     PluginRegistryService,
+    PluginActivatorService,
     PluginLifecycleService,
     PluginStartupService,
     {

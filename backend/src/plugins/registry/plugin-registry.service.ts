@@ -8,7 +8,12 @@ export class PluginRegistryService {
   private readonly plugins = new Map<string, RegisteredPlugin>();
 
   register(manifest: PluginManifest): RegisteredPlugin {
-    const plugin: RegisteredPlugin = { manifest, status: 'available', lastError: null };
+    const plugin: RegisteredPlugin = {
+      manifest,
+      status: 'available',
+      lastError: null,
+      running: null,
+    };
     this.plugins.set(manifest.id, plugin);
     return plugin;
   }

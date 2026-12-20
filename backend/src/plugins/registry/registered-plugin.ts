@@ -1,7 +1,14 @@
-import type { PluginManifest, PluginStatus } from '@platform/contract';
+import type { BackendPlugin, PluginManifest, PluginStatus } from '@platform/contract';
 
 export interface RegisteredPlugin {
   manifest: PluginManifest;
   status: PluginStatus;
   lastError: string | null;
+  // null while the plugin is not enabled
+  running: RunningPlugin | null;
+}
+
+// The code of a plugin, loaded into memory.
+export interface RunningPlugin {
+  backend: BackendPlugin;
 }

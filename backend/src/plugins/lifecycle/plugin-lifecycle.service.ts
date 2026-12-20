@@ -2,6 +2,7 @@ import { ConflictException, Injectable } from '@nestjs/common';
 import { PluginRegistryService } from '../registry/plugin-registry.service.ts';
 import type { RegisteredPlugin } from '../registry/registered-plugin.ts';
 import { InstalledPluginsRepository } from '../repositories/installed-plugins.repository.ts';
+import { PluginActivatorService } from './plugin-activator.service.ts';
 
 // Always the database first, then memory. If the server stops in between, the next start fixes it.
 @Injectable()
@@ -9,6 +10,7 @@ export class PluginLifecycleService {
   constructor(
     private readonly registry: PluginRegistryService,
     private readonly installedPlugins: InstalledPluginsRepository,
+    private readonly activator: PluginActivatorService,
   ) {}
 
   async install(id: string): Promise<RegisteredPlugin> {
@@ -25,7 +27,7 @@ export class PluginLifecycleService {
     const plugin = this.registry.getOrThrow(id);
     this.checkInstalled(plugin);
     await this.installedPlugins.setEnabled(id, true);
-    plugin.status = 'enabled';
+    await this.activator.activate(plugin);
     return plugin;
   }
 
@@ -33,7 +35,7 @@ export class PluginLifecycleService {
     const plugin = this.registry.getOrThrow(id);
     this.checkInstalled(plugin);
     await this.installedPlugins.setEnabled(id, false);
-    plugin.status = 'disabled';
+    this.activator.deactivate(plugin);
     return plugin;
   }
 
