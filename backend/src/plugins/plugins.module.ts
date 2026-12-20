@@ -35,5 +35,7 @@ import { PrismaPluginRecordsRepository } from './repositories/prisma/prisma-plug
     { provide: InstalledPluginsRepository, useClass: PrismaInstalledPluginsRepository },
     { provide: PluginRecordsRepository, useClass: PrismaPluginRecordsRepository },
   ],
+  // the health report reads the plugin states
+  exports: [PluginRegistryService],
 })
 export class PluginsModule {}
