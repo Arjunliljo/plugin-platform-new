@@ -1,0 +1,8 @@
+{
+  "name": "@platform/contract",
+  "version": "1.0.0",
+  "description": "What the host and the plugins agree on. The only host package a plugin may import.",
+  "private": true,
+  "type": "module",
+  "exports": "./src/index.ts"
+}
