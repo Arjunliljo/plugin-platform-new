@@ -1,0 +1,77 @@
+.table td {
+  padding-block: 0.875rem;
+  vertical-align: top;
+}
+
+.table td:last-child,
+.table th:last-child {
+  padding-right: 0;
+}
+
+.about {
+  display: grid;
+  grid-template-columns: 1rem minmax(0, 1fr);
+  column-gap: 0.75rem;
+  align-items: center;
+}
+
+.about > :first-child {
+  color: var(--muted);
+}
+
+.about strong {
+  font-weight: 600;
+}
+
+.about p {
+  grid-column: 2;
+  margin: 0;
+  color: var(--muted);
+  overflow-wrap: anywhere;
+}
+
+.about .error {
+  margin-top: 0.25rem;
+  color: var(--danger);
+}
+
+.version {
+  color: var(--muted);
+  font-variant-numeric: tabular-nums;
+}
+
+.access {
+  width: 30%;
+}
+
+.access::first-letter {
+  text-transform: uppercase;
+}
+
+.actions {
+  width: 1%;
+  text-align: right;
+  white-space: nowrap;
+}
+
+.actions > button {
+  vertical-align: middle;
+}
+
+.actions > button:not(:first-child) {
+  margin-left: 0.75rem;
+}
+
+.actions > button:not([role='switch']) {
+  height: 1.875rem;
+  padding: 0 0.75rem;
+  font-size: 0.8125rem;
+}
+
+@media (max-width: 48rem) {
+  .table thead,
+  .version,
+  .access {
+    display: none;
+  }
+}

@@ -1,0 +1,20 @@
+.icon,
+.letter {
+  display: inline-grid;
+  flex: none;
+  place-items: center;
+  width: 1rem;
+  height: 1rem;
+}
+
+/* the svg is used as a mask, so it gets the color of the text */
+.icon {
+  background: currentcolor;
+  mask: center / contain no-repeat;
+}
+
+.letter {
+  font-size: 0.8125rem;
+  font-weight: 600;
+  line-height: 1;
+}

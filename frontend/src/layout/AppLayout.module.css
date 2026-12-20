@@ -1,0 +1,19 @@
+.layout {
+  display: grid;
+  grid-template-columns: 15rem minmax(0, 1fr);
+  min-height: 100vh;
+}
+
+.layout > main {
+  padding: 0.5rem 0.5rem 0.5rem 0;
+}
+
+@media (max-width: 48rem) {
+  .layout {
+    display: block;
+  }
+
+  .layout > main {
+    padding: 0;
+  }
+}

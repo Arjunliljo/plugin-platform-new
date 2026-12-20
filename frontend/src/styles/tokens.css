@@ -1,0 +1,35 @@
+/* All colors. Plugins use these variables too. */
+:root {
+  --background: #ffffff;
+  --sidebar: #f4f4f0;
+  --hover: #eaeae5;
+  --text: #1b1f1b;
+  --muted: #656a62;
+  --border: #e2e2dc;
+  --accent: #17694a;
+  --accent-hover: #11543a;
+  --on-accent: #ffffff;
+  --danger: #b32638;
+
+  --radius: 0.4375rem;
+  --mono: ui-monospace, 'SF Mono', Menlo, Consolas, monospace;
+  /* usage: animation: var(--enter) */
+  --enter: enter 260ms cubic-bezier(0.22, 1, 0.36, 1) backwards;
+
+  color-scheme: light;
+}
+
+:root[data-theme='dark'] {
+  --background: #1b1d1b;
+  --sidebar: #131513;
+  --hover: #272a27;
+  --text: #ecede9;
+  --muted: #9ca198;
+  --border: #2e322d;
+  --accent: #58bd91;
+  --accent-hover: #6fcba3;
+  --on-accent: #0e1a14;
+  --danger: #f18a94;
+
+  color-scheme: dark;
+}
