@@ -1,5 +1,6 @@
-import { Injectable, NotFoundException } from '@nestjs/common';
+import { Injectable } from '@nestjs/common';
 import type { PluginManifest } from '@platform/contract';
+import { AppError } from '../../common/errors/app-error.ts';
 import type { RegisteredPlugin } from './registered-plugin.ts';
 
 // All plugins the host knows, and the state they are in.
@@ -28,7 +29,7 @@ export class PluginRegistryService {
 
   getOrThrow(id: string): RegisteredPlugin {
     const plugin = this.find(id);
-    if (!plugin) throw new NotFoundException(`There is no plugin "${id}"`);
+    if (!plugin) throw new AppError(404, 'PLUGIN_NOT_FOUND', `There is no plugin "${id}"`);
     return plugin;
   }
 }

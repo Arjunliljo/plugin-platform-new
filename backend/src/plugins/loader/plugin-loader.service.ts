@@ -3,6 +3,7 @@ import { join } from 'node:path';
 import { pathToFileURL } from 'node:url';
 import { Logger } from '@nestjs/common';
 import type { BackendPlugin, PluginManifest } from '@platform/contract';
+import { getErrorMessage } from '../../common/errors/get-error-message.ts';
 import { readManifest } from './read-manifest.ts';
 
 export class PluginLoaderService {
@@ -31,7 +32,7 @@ export class PluginLoaderService {
     try {
       return await readManifest(join(this.pluginsDir, folderName));
     } catch (error) {
-      this.logger.error(`Skipped the folder "${folderName}": ${String(error)}`);
+      this.logger.error(`Skipped the folder "${folderName}": ${getErrorMessage(error)}`);
       return null;
     }
   }

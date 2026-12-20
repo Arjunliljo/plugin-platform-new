@@ -1,4 +1,5 @@
 import { Injectable, Logger } from '@nestjs/common';
+import { getErrorMessage } from '../../common/errors/get-error-message.ts';
 import { PluginContextService } from '../context/plugin-context.service.ts';
 import { PluginLoaderService } from '../loader/plugin-loader.service.ts';
 import type { RegisteredPlugin } from '../registry/registered-plugin.ts';
@@ -24,7 +25,7 @@ export class PluginActivatorService {
     } catch (error) {
       plugin.running = null;
       plugin.status = 'failed';
-      plugin.lastError = `start: ${String(error)}`;
+      plugin.lastError = `start: ${getErrorMessage(error)}`;
       this.logger.error(`[${plugin.manifest.id}] ${plugin.lastError}`);
     }
   }

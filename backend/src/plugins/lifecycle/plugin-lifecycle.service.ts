@@ -1,4 +1,5 @@
-import { ConflictException, Injectable } from '@nestjs/common';
+import { Injectable } from '@nestjs/common';
+import { AppError } from '../../common/errors/app-error.ts';
 import { PluginRegistryService } from '../registry/plugin-registry.service.ts';
 import type { RegisteredPlugin } from '../registry/registered-plugin.ts';
 import { InstalledPluginsRepository } from '../repositories/installed-plugins.repository.ts';
@@ -16,7 +17,7 @@ export class PluginLifecycleService {
   async install(id: string): Promise<RegisteredPlugin> {
     const plugin = this.registry.getOrThrow(id);
     if (plugin.status !== 'available') {
-      throw new ConflictException(`"${id}" is installed already`);
+      throw new AppError(409, 'PLUGIN_ALREADY_INSTALLED', `"${id}" is installed already`);
     }
     await this.installedPlugins.insert(id, plugin.manifest.version);
     plugin.status = 'disabled';
@@ -44,7 +45,7 @@ export class PluginLifecycleService {
     const plugin = this.registry.getOrThrow(id);
     this.checkInstalled(plugin);
     if (plugin.status !== 'disabled') {
-      throw new ConflictException(`Disable "${id}" before you uninstall it`);
+      throw new AppError(409, 'PLUGIN_NOT_DISABLED', `Disable "${id}" before you uninstall it`);
     }
     await this.installedPlugins.delete(id);
     plugin.status = 'available';
@@ -53,7 +54,7 @@ export class PluginLifecycleService {
 
   private checkInstalled(plugin: RegisteredPlugin): void {
     if (plugin.status === 'available') {
-      throw new ConflictException(`Install "${plugin.manifest.id}" first`);
+      throw new AppError(409, 'PLUGIN_NOT_INSTALLED', `Install "${plugin.manifest.id}" first`);
     }
   }
 }
