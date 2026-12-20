@@ -1,0 +1,11 @@
+{
+  "manifestVersion": 1,
+  "id": "notes",
+  "name": "Notes",
+  "description": "Write short notes and see them in a list.",
+  "version": "1.0.0",
+  "backendEntry": "backend/index.ts",
+  "frontendEntry": "frontend/index.tsx",
+  "permissions": ["storage:read", "storage:write", "events:publish"],
+  "subscribedEvents": []
+}
