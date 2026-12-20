@@ -8,7 +8,9 @@ import { PluginStartupService } from './lifecycle/plugin-startup.service.ts';
 import { PluginLoaderService } from './loader/plugin-loader.service.ts';
 import { PluginRegistryService } from './registry/plugin-registry.service.ts';
 import { InstalledPluginsRepository } from './repositories/installed-plugins.repository.ts';
+import { PluginRecordsRepository } from './repositories/plugin-records.repository.ts';
 import { PrismaInstalledPluginsRepository } from './repositories/prisma/prisma-installed-plugins.repository.ts';
+import { PrismaPluginRecordsRepository } from './repositories/prisma/prisma-plugin-records.repository.ts';
 
 @Module({
   imports: [DatabaseModule],
@@ -24,6 +26,7 @@ import { PrismaInstalledPluginsRepository } from './repositories/prisma/prisma-i
     },
     // Ports and adapters: only this file connects the services to Prisma.
     { provide: InstalledPluginsRepository, useClass: PrismaInstalledPluginsRepository },
+    { provide: PluginRecordsRepository, useClass: PrismaPluginRecordsRepository },
   ],
 })
 export class PluginsModule {}
