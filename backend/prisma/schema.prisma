@@ -1,3 +1,6 @@
+// The host's own tables. No table here knows what a note is, so a new plugin never needs a
+// host migration. See docs/adr/0003-plugin-data.md
+
 generator client {
   provider            = "prisma-client"
   output              = "../src/database/generated"
