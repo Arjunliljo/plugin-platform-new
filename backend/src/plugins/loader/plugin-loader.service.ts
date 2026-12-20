@@ -19,6 +19,10 @@ export class PluginLoaderService {
     return manifests.filter((manifest) => manifest !== null);
   }
 
+  async loadManifest(id: string): Promise<PluginManifest> {
+    return readManifest(join(this.pluginsDir, id));
+  }
+
   // Called when a plugin is enabled. This is the first time code of the plugin runs.
   async loadBackend(manifest: PluginManifest): Promise<BackendPlugin> {
     const file = join(this.pluginsDir, manifest.id, manifest.backendEntry);

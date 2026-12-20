@@ -30,6 +30,8 @@ export class PluginLifecycleService {
       this.checkInstalled(plugin);
       await this.installedPlugins.setEnabled(id, true);
       await this.activator.activate(plugin);
+      // The activator has read the manifest again, so the version may be a new one.
+      await this.installedPlugins.setVersion(id, plugin.manifest.version);
     });
   }
 
