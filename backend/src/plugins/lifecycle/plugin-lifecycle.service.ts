@@ -1,4 +1,4 @@
-import { ConflictException, Injectable, NotFoundException } from '@nestjs/common';
+import { ConflictException, Injectable } from '@nestjs/common';
 import { PluginRegistryService } from '../registry/plugin-registry.service.ts';
 import type { RegisteredPlugin } from '../registry/registered-plugin.ts';
 import { InstalledPluginsRepository } from '../repositories/installed-plugins.repository.ts';
@@ -12,8 +12,7 @@ export class PluginLifecycleService {
   ) {}
 
   async install(id: string): Promise<RegisteredPlugin> {
-    const plugin = this.registry.find(id);
-    if (!plugin) throw new NotFoundException(`There is no plugin "${id}"`);
+    const plugin = this.registry.getOrThrow(id);
     if (plugin.status !== 'available') {
       throw new ConflictException(`"${id}" is installed already`);
     }
