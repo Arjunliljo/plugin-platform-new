@@ -1,4 +1,9 @@
-import type { BackendPlugin, PluginManifest, PluginStatus } from '@platform/contract';
+import type {
+  BackendPlugin,
+  PluginContext,
+  PluginManifest,
+  PluginStatus,
+} from '@platform/contract';
 
 export interface RegisteredPlugin {
   manifest: PluginManifest;
@@ -8,7 +13,8 @@ export interface RegisteredPlugin {
   running: RunningPlugin | null;
 }
 
-// The code of a plugin, loaded into memory.
+// The code of a plugin, loaded into memory, and what the host gives it.
 export interface RunningPlugin {
   backend: BackendPlugin;
+  context: PluginContext;
 }
