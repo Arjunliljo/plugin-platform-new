@@ -1,0 +1,125 @@
+.section {
+  margin-top: 2.5rem;
+}
+
+.section p {
+  color: var(--muted);
+}
+
+.flow {
+  --wire: clamp(1.25rem, 6vw, 5rem);
+
+  display: grid;
+  grid-template-columns: max-content auto max-content;
+  justify-content: center;
+  gap: var(--wire);
+  padding: 2.5rem 1rem;
+  border: 1px solid var(--border);
+  border-radius: 0.75rem;
+  background: var(--sidebar);
+}
+
+.flow ul {
+  display: grid;
+  align-content: center;
+  gap: 0.5rem;
+}
+
+.flow li {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  height: 2.25rem;
+  padding: 0 0.75rem;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  background: var(--background);
+  font-weight: 500;
+}
+
+.flow code {
+  color: var(--muted);
+}
+
+.bus {
+  display: grid;
+  place-items: center;
+  min-height: 4.5rem;
+  padding: 0 0.875rem;
+  border-radius: var(--radius);
+  background: var(--text);
+  color: var(--background);
+  font-weight: 600;
+  text-align: center;
+}
+
+/* the line between a plugin and the bus */
+.flow li::before {
+  position: absolute;
+  top: 50%;
+  left: 100%;
+  width: var(--wire);
+  height: 1px;
+  background: var(--muted);
+  content: '';
+}
+
+.bus + ul li::before {
+  right: 100%;
+  left: auto;
+}
+
+/* the dot that moves along the line */
+.flow li::after {
+  position: absolute;
+  top: calc(50% - 0.1875rem);
+  left: 100%;
+  width: 0.4375rem;
+  height: 0.4375rem;
+  border-radius: 50%;
+  background: var(--accent);
+  opacity: 0;
+  animation: travel 3.2s linear infinite;
+  content: '';
+}
+
+.bus + ul li::after {
+  left: calc(-1 * var(--wire));
+  animation-delay: 900ms;
+}
+
+@keyframes travel {
+  0% {
+    opacity: 1;
+  }
+
+  24% {
+    opacity: 1;
+    transform: translateX(calc(var(--wire) - 0.4375rem));
+  }
+
+  25%,
+  100% {
+    opacity: 0;
+    transform: translateX(calc(var(--wire) - 0.4375rem));
+  }
+}
+
+@media (max-width: 48rem) {
+  .flow {
+    grid-template-columns: 1fr;
+    justify-content: stretch;
+    gap: 0.5rem;
+    padding: 1rem;
+  }
+
+  .flow li::before,
+  .flow li::after {
+    display: none;
+  }
+
+  .bus {
+    min-height: 2.25rem;
+  }
+}

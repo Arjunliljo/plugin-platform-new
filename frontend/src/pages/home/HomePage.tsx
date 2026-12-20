@@ -3,6 +3,7 @@ import { Link } from 'react-router';
 import { Page } from '../../components/Page.tsx';
 import { PluginGlyph } from '../../components/PluginGlyph.tsx';
 import { usePlugins } from '../../registry/plugins-context.ts';
+import { EventFlow } from './EventFlow.tsx';
 import styles from './home.module.css';
 
 export function HomePage() {
@@ -28,6 +29,7 @@ export function HomePage() {
           <ChevronRight size={15} />
         </Link>
       ))}
+      <EventFlow plugins={enabledPlugins} />
     </Page>
   );
 }
