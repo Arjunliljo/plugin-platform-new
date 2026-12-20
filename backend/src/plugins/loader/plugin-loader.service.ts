@@ -1,7 +1,8 @@
 import { readdir } from 'node:fs/promises';
 import { join } from 'node:path';
+import { pathToFileURL } from 'node:url';
 import { Logger } from '@nestjs/common';
-import type { PluginManifest } from '@platform/contract';
+import type { BackendPlugin, PluginManifest } from '@platform/contract';
 import { readManifest } from './read-manifest.ts';
 
 export class PluginLoaderService {
@@ -15,6 +16,14 @@ export class PluginLoaderService {
     const folders = entries.filter((entry) => entry.isDirectory());
     const manifests = await Promise.all(folders.map((folder) => this.tryReadManifest(folder.name)));
     return manifests.filter((manifest) => manifest !== null);
+  }
+
+  // Called when a plugin is enabled. This is the first time code of the plugin runs.
+  async loadBackend(manifest: PluginManifest): Promise<BackendPlugin> {
+    const file = join(this.pluginsDir, manifest.id, manifest.backendEntry);
+    const module: { default?: BackendPlugin } = await import(pathToFileURL(file).href);
+    if (!module.default) throw new Error(`${manifest.backendEntry} has no default export`);
+    return module.default;
   }
 
   // One broken manifest must not stop the other plugins.
