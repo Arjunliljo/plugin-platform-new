@@ -1,18 +1,42 @@
 {
   "name": "plugin-platform",
-  "type": "module",
   "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=24.12"
+  },
   "workspaces": [
     "contract",
     "backend",
     "frontend"
   ],
+  "scripts": {
+    "dev": "concurrently -k -n backend,frontend -c green,blue \"npm run dev -w backend\" \"npm run dev -w frontend\"",
+    "db:migrate": "npm run db:migrate -w backend",
+    "db:seed": "npm run db:seed -w backend",
+    "new-plugin": "node scripts/new-plugin.js",
+    "lint": "eslint .",
+    "typecheck": "npm run generate -w backend && tsc -p contract && tsc -p plugins && tsc -p backend --noEmit && tsc -p frontend",
+    "test": "npm run test -w backend",
+    "build": "npm run build -w backend && npm run build -w frontend",
+    "format": "prettier --write ."
+  },
+  "devDependencies": {
+    "@eslint/js": "^10.0.0",
+    "@types/node": "^24.19.5",
+    "@types/react": "^19.3.4",
+    "concurrently": "^10.1.0",
+    "eslint": "^10.17.0",
+    "eslint-config-prettier": "^10.2.0",
+    "eslint-plugin-react-hooks": "^7.1.1",
+    "globals": "^17.15.0",
+    "prettier": "^3.10.3",
+    "typescript": "~6.0.0",
+    "typescript-eslint": "^8.76.0"
+  },
   "allowScripts": {
     "prisma@7.10.1": true,
     "@prisma/engines@7.10.1": true,
     "fsevents": false
-  },
-  "scripts": {
-    "new-plugin": "node scripts/new-plugin.js"
   }
 }

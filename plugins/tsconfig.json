@@ -1,16 +1,10 @@
 {
+  "extends": "../tsconfig.base.json",
   "compilerOptions": {
-    "target": "es2024",
     "lib": ["ES2024", "DOM", "DOM.Iterable"],
-    "module": "nodenext",
     "jsx": "react-jsx",
-    "strict": true,
-    "verbatimModuleSyntax": true,
-    "allowImportingTsExtensions": true,
-    "erasableSyntaxOnly": true,
-    "skipLibCheck": true,
-    "noEmit": true,
-    "types": ["vite/client"]
+    "types": ["vite/client"],
+    "erasableSyntaxOnly": true
   },
   "include": ["*/backend", "*/frontend"]
 }

@@ -1,2 +1,9 @@
-dist
-node_modules
+node_modules/
+dist/
+*.log
+.DS_Store
+
+# Secrets never enter the repo. Only the example file does.
+.env
+.env.*
+!.env.example
