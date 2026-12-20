@@ -1,11 +1,15 @@
 import { resolve } from 'node:path';
 import { Module } from '@nestjs/common';
+import { DatabaseModule } from '../database/database.module.ts';
 import { PluginsController } from './controllers/plugins.controller.ts';
 import { PluginStartupService } from './lifecycle/plugin-startup.service.ts';
 import { PluginLoaderService } from './loader/plugin-loader.service.ts';
 import { PluginRegistryService } from './registry/plugin-registry.service.ts';
+import { InstalledPluginsRepository } from './repositories/installed-plugins.repository.ts';
+import { PrismaInstalledPluginsRepository } from './repositories/prisma/prisma-installed-plugins.repository.ts';
 
 @Module({
+  imports: [DatabaseModule],
   controllers: [PluginsController],
   providers: [
     PluginRegistryService,
@@ -14,6 +18,8 @@ import { PluginRegistryService } from './registry/plugin-registry.service.ts';
       provide: PluginLoaderService,
       useFactory: () => new PluginLoaderService(resolve('../plugins')),
     },
+    // Ports and adapters: only this file connects the services to Prisma.
+    { provide: InstalledPluginsRepository, useClass: PrismaInstalledPluginsRepository },
   ],
 })
 export class PluginsModule {}
