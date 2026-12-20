@@ -23,8 +23,11 @@
     "vitest": "^5.1.2"
   },
   "scripts": {
-    "build": "tsc -p tsconfig.build.json",
+    "build": "prisma generate && tsc -p tsconfig.build.json",
     "dev": "npm run build && concurrently -k -n tsc,node \"tsc -p tsconfig.build.json -w --preserveWatchOutput\" \"node --watch --env-file=.env dist/main.js\"",
-    "test": "vitest run"
+    "test": "vitest run",
+    "generate": "prisma generate",
+    "db:migrate": "prisma migrate deploy",
+    "db:seed": "npm run build && node --env-file-if-exists=.env dist/seed/seed.js"
   }
 }
