@@ -1,0 +1,11 @@
+{
+  "manifestVersion": 1,
+  "id": "audit-trail",
+  "name": "Audit trail",
+  "description": "Records when a note is created and shows the last 20 events.",
+  "version": "1.0.0",
+  "backendEntry": "backend/index.ts",
+  "frontendEntry": "frontend/index.tsx",
+  "permissions": ["storage:read", "storage:write"],
+  "subscribedEvents": ["note.created"]
+}

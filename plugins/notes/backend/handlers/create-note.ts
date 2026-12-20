@@ -7,5 +7,8 @@ export async function createNote(
   context: PluginContext,
 ): Promise<StoredRecord<Note>> {
   const text = readNoteText(request.body);
-  return context.storage.insert<Note>(NOTES_COLLECTION, { text });
+  const note = await context.storage.insert<Note>(NOTES_COLLECTION, { text });
+  // Notes does not know who listens. The host passes the event on.
+  await context.events.publish('note.created', { noteId: note.id, text });
+  return note;
 }
