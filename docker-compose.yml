@@ -1,0 +1,11 @@
+# PostgreSQL for local development. Not needed if you have your own.
+services:
+  postgres:
+    image: postgres:17-alpine
+    environment:
+      POSTGRES_PASSWORD: postgres
+      POSTGRES_DB: plugin_platform_new
+    ports: ['5432:5432']
+    volumes: ['postgres:/var/lib/postgresql/data']
+volumes:
+  postgres:
