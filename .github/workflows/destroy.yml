@@ -1,0 +1,33 @@
+name: Destroy the AWS demo
+
+# Deletes everything that costs money. Start it by hand when the review is over.
+on:
+  workflow_dispatch:
+    inputs:
+      confirm:
+        description: Type "destroy" to delete the demo and its data
+        required: true
+
+jobs:
+  destroy:
+    if: inputs.confirm == 'destroy'
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    concurrency: aws-demo
+    permissions:
+      id-token: write
+    env:
+      STACK: plugin-platform-demo
+    steps:
+      - uses: aws-actions/configure-aws-credentials@v6
+        with:
+          role-to-assume: ${{ vars.AWS_ROLE_ARN }}
+          aws-region: ${{ vars.AWS_REGION || 'us-east-1' }}
+      - name: Delete the stack
+        run: |
+          bucket=$(aws cloudformation describe-stacks --stack-name "$STACK" \
+            --query "Stacks[0].Outputs[?OutputKey=='WebBucket'].OutputValue" --output text)
+          # CloudFormation refuses to delete a bucket that is not empty.
+          aws s3 rm "s3://$bucket" --recursive --only-show-errors
+          aws cloudformation delete-stack --stack-name "$STACK"
+          aws cloudformation wait stack-delete-complete --stack-name "$STACK"

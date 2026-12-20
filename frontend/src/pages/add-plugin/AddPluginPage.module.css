@@ -80,6 +80,11 @@
   color: var(--muted);
 }
 
+.note {
+  padding-left: 2.75rem;
+  color: var(--muted);
+}
+
 @media (max-width: 48rem) {
   .files td {
     display: block;

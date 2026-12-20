@@ -3,3 +3,4 @@ node_modules
 package-lock.json
 backend/src/database/generated
 backend/prisma/migrations
+infra/stack.yml

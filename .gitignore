@@ -1,6 +1,7 @@
 node_modules/
 dist/
 *.log
+*.zip
 .DS_Store
 
 # Secrets never enter the repo. Only the example file does.

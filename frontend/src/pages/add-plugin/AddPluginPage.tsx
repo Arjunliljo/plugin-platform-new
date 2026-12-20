@@ -40,6 +40,9 @@ export function AddPluginPage() {
           {message && <p role="alert">{message}</p>}
         </li>
       </ol>
+      <p className={styles.note}>
+        On a deployed server, push the new folder instead. The pipeline builds and deploys it.
+      </p>
     </Page>
   );
 }

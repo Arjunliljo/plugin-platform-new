@@ -40,3 +40,41 @@ jobs:
           npm start -w backend &
           curl --fail --silent --show-error --retry 30 --retry-delay 1 --retry-all-errors \
             http://localhost:3000/api/health
+
+  deploy:
+    needs: verify
+    # Without the variable there is no AWS account to deploy to, for example in a fork.
+    if: github.event_name == 'push' && github.ref == 'refs/heads/main' && vars.AWS_ROLE_ARN != ''
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    concurrency: aws-demo
+    permissions:
+      contents: read
+      id-token: write
+    env:
+      STACK: plugin-platform-demo
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version-file: .nvmrc
+          cache: npm
+      - uses: aws-actions/configure-aws-credentials@v6
+        with:
+          role-to-assume: ${{ vars.AWS_ROLE_ARN }}
+          aws-region: ${{ vars.AWS_REGION || 'us-east-1' }}
+      - name: Build
+        run: npm ci && npm run build
+      - name: 1. Create or update the AWS resources
+        run: bash infra/scripts/deploy-stack.sh
+        env:
+          DB_PASSWORD: ${{ secrets.DB_PASSWORD }}
+      - name: 2. Deploy the backend
+        run: bash infra/scripts/deploy-backend.sh
+      - name: 3. Deploy the frontend
+        run: bash infra/scripts/deploy-frontend.sh
+      - name: Check the live demo
+        run: |
+          curl --fail --silent --show-error --retry 20 --retry-delay 6 --retry-all-errors \
+            "$SiteUrl/api/health"
+          echo "Live: $SiteUrl" >> "$GITHUB_STEP_SUMMARY"

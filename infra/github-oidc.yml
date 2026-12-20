@@ -1,0 +1,99 @@
+AWSTemplateFormatVersion: '2010-09-09'
+Description: >-
+  Run once by hand. Lets one branch of one GitHub repository deploy to this account with short-lived
+  tokens, so no AWS access key is ever stored in GitHub.
+
+Parameters:
+  GitHubSubject:
+    Type: String
+    Description: The "sub" claim to trust. The README shows the command that prints it for a repository.
+  CreateProvider:
+    Type: String
+    AllowedValues: ['true', 'false']
+    Default: 'true'
+    Description: An account can have one GitHub provider. Use false when it already exists.
+
+Conditions:
+  ShouldCreateProvider: !Equals [!Ref CreateProvider, 'true']
+
+Resources:
+  GitHubProvider:
+    Type: AWS::IAM::OIDCProvider
+    Condition: ShouldCreateProvider
+    Properties:
+      Url: https://token.actions.githubusercontent.com
+      ClientIdList: [sts.amazonaws.com]
+
+  DeployRole:
+    Type: AWS::IAM::Role
+    Properties:
+      RoleName: plugin-platform-github-deploy
+      MaxSessionDuration: 3600
+      AssumeRolePolicyDocument:
+        Version: '2012-10-17'
+        Statement:
+          - Effect: Allow
+            Principal:
+              Federated: !Sub arn:${AWS::Partition}:iam::${AWS::AccountId}:oidc-provider/token.actions.githubusercontent.com
+            Action: sts:AssumeRoleWithWebIdentity
+            Condition:
+              StringEquals:
+                token.actions.githubusercontent.com:aud: sts.amazonaws.com
+                token.actions.githubusercontent.com:sub: !Ref GitHubSubject
+      # Broad, because the stack creates many kinds of resources. Whoever can push to the trusted branch
+      # can in effect administer this account, so use a separate account and protect the branch.
+      ManagedPolicyArns:
+        - !Sub arn:${AWS::Partition}:iam::aws:policy/PowerUserAccess
+      Policies:
+        - PolicyName: manage-stack-roles
+          PolicyDocument:
+            Version: '2012-10-17'
+            Statement:
+              - Effect: Allow
+                Action:
+                  - iam:CreateRole
+                  - iam:DeleteRole
+                  - iam:GetRole
+                  - iam:GetRolePolicy
+                  - iam:TagRole
+                  - iam:UntagRole
+                  - iam:UpdateAssumeRolePolicy
+                  - iam:AttachRolePolicy
+                  - iam:DetachRolePolicy
+                  - iam:ListAttachedRolePolicies
+                  - iam:ListRolePolicies
+                  - iam:ListInstanceProfilesForRole
+                  - iam:PassRole
+                  - iam:CreateInstanceProfile
+                  - iam:DeleteInstanceProfile
+                  - iam:GetInstanceProfile
+                  - iam:AddRoleToInstanceProfile
+                  - iam:RemoveRoleFromInstanceProfile
+                Resource:
+                  - !Sub arn:${AWS::Partition}:iam::${AWS::AccountId}:role/plugin-platform-demo-*
+                  - !Sub arn:${AWS::Partition}:iam::${AWS::AccountId}:instance-profile/plugin-platform-demo-*
+        # A fence for an account that also holds other things. A Deny wins over PowerUserAccess.
+        - PolicyName: stay-inside-the-demo
+          PolicyDocument:
+            Version: '2012-10-17'
+            Statement:
+              # Only the region of the demo. IAM and CloudFront are global and answer from us-east-1.
+              - Effect: Deny
+                Action: '*'
+                Resource: '*'
+                Condition:
+                  StringNotEquals:
+                    aws:RequestedRegion: [!Ref AWS::Region, us-east-1]
+              # Only the bucket of the shell and the buckets of Elastic Beanstalk.
+              - Effect: Deny
+                Action: s3:*
+                NotResource:
+                  - !Sub arn:${AWS::Partition}:s3:::plugin-platform-demo-*
+                  - !Sub arn:${AWS::Partition}:s3:::plugin-platform-demo-*/*
+                  - !Sub arn:${AWS::Partition}:s3:::elasticbeanstalk-*
+                  - !Sub arn:${AWS::Partition}:s3:::elasticbeanstalk-*/*
+
+Outputs:
+  DeployRoleArn:
+    Description: Save this as the GitHub Actions variable AWS_ROLE_ARN
+    Value: !GetAtt DeployRole.Arn
