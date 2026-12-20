@@ -21,14 +21,34 @@ export class PluginLifecycleService {
     return plugin;
   }
 
+  async enable(id: string): Promise<RegisteredPlugin> {
+    const plugin = this.registry.getOrThrow(id);
+    this.checkInstalled(plugin);
+    await this.installedPlugins.setEnabled(id, true);
+    plugin.status = 'enabled';
+    return plugin;
+  }
+
+  async disable(id: string): Promise<RegisteredPlugin> {
+    const plugin = this.registry.getOrThrow(id);
+    this.checkInstalled(plugin);
+    await this.installedPlugins.setEnabled(id, false);
+    plugin.status = 'disabled';
+    return plugin;
+  }
+
   // This also deletes the data of the plugin (cascade in schema.prisma).
   async uninstall(id: string): Promise<RegisteredPlugin> {
     const plugin = this.registry.getOrThrow(id);
-    if (plugin.status === 'available') {
-      throw new ConflictException(`Install "${id}" first`);
-    }
+    this.checkInstalled(plugin);
     await this.installedPlugins.delete(id);
     plugin.status = 'available';
     return plugin;
+  }
+
+  private checkInstalled(plugin: RegisteredPlugin): void {
+    if (plugin.status === 'available') {
+      throw new ConflictException(`Install "${plugin.manifest.id}" first`);
+    }
   }
 }

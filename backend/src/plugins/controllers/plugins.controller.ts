@@ -22,6 +22,18 @@ export class PluginsController {
     return toPluginSummary(await this.lifecycle.install(id));
   }
 
+  @Post(':id/enable')
+  @HttpCode(200)
+  async enable(@Param('id') id: string): Promise<PluginSummary> {
+    return toPluginSummary(await this.lifecycle.enable(id));
+  }
+
+  @Post(':id/disable')
+  @HttpCode(200)
+  async disable(@Param('id') id: string): Promise<PluginSummary> {
+    return toPluginSummary(await this.lifecycle.disable(id));
+  }
+
   @Delete(':id')
   async uninstall(@Param('id') id: string): Promise<PluginSummary> {
     return toPluginSummary(await this.lifecycle.uninstall(id));
