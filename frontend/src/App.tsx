@@ -5,14 +5,17 @@ import { Toasts } from './layout/Toasts.tsx';
 import { HomePage } from './pages/home/HomePage.tsx';
 import { ManagePluginsPage } from './pages/manage-plugins/ManagePluginsPage.tsx';
 import { NotFoundPage } from './pages/NotFoundPage.tsx';
+import { PluginPage } from './pages/PluginPage.tsx';
 import { PluginsProvider } from './registry/PluginsProvider.tsx';
 
+// Plugins have no route of their own here, /plugins/:pluginId shows all of them.
 const router = createBrowserRouter([
   {
     element: <AppLayout />,
     children: [
       { path: '/', element: <HomePage /> },
       { path: '/plugins', element: <ManagePluginsPage /> },
+      { path: '/plugins/:pluginId', element: <PluginPage /> },
       { path: '*', element: <NotFoundPage /> },
     ],
   },

@@ -5,11 +5,11 @@ import { LoadError } from './LoadError.tsx';
 import { Sidebar } from './Sidebar.tsx';
 
 export function AppLayout() {
-  const { error } = usePlugins();
+  const { plugins, error } = usePlugins();
 
   return (
     <div className={styles.layout}>
-      <Sidebar />
+      <Sidebar plugins={plugins ?? []} />
       <main>{error ? <LoadError message={error} /> : <Outlet />}</main>
     </div>
   );

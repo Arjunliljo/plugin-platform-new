@@ -1,0 +1,34 @@
+.form {
+  margin-bottom: 2rem;
+}
+
+.counter {
+  align-self: center;
+  color: var(--muted);
+  font-size: 0.8125rem;
+  font-variant-numeric: tabular-nums;
+}
+
+.error {
+  color: var(--danger);
+}
+
+.day {
+  margin-bottom: 2rem;
+}
+
+.day h2 {
+  padding-bottom: 0.5rem;
+  border-bottom: 1px solid var(--border);
+  color: var(--muted);
+  font-size: 0.8125rem;
+  font-weight: 500;
+}
+
+.day li {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 2rem;
+  animation: var(--enter);
+}
