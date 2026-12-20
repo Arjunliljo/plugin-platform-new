@@ -1,5 +1,5 @@
 import { HttpException } from '@nestjs/common';
-import type { ErrorBody } from '@platform/contract';
+import { PluginError, type ErrorBody } from '@platform/contract';
 import { AppError } from './app-error.ts';
 
 export interface ErrorResponse {
@@ -8,7 +8,8 @@ export interface ErrorResponse {
 }
 
 export function toErrorResponse(error: unknown): ErrorResponse {
-  if (error instanceof AppError) {
+  // AppError comes from the host, PluginError from a plugin. Both carry a status and a code.
+  if (error instanceof AppError || error instanceof PluginError) {
     return createResponse(error.status, error.code, error.message);
   }
   // thrown by Nest itself, e.g. for an address that does not exist
