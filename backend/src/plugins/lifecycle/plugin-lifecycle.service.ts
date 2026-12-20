@@ -41,6 +41,9 @@ export class PluginLifecycleService {
   async uninstall(id: string): Promise<RegisteredPlugin> {
     const plugin = this.registry.getOrThrow(id);
     this.checkInstalled(plugin);
+    if (plugin.status !== 'disabled') {
+      throw new ConflictException(`Disable "${id}" before you uninstall it`);
+    }
     await this.installedPlugins.delete(id);
     plugin.status = 'available';
     return plugin;

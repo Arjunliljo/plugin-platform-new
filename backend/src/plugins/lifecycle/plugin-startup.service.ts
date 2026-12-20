@@ -23,7 +23,7 @@ export class PluginStartupService implements OnModuleInit {
     const rows = await this.installedPlugins.findAll();
     for (const row of rows) {
       const plugin = this.registry.find(row.id);
-      if (plugin) plugin.status = 'disabled';
+      if (plugin) plugin.status = row.enabled ? 'enabled' : 'disabled';
     }
   }
 }
