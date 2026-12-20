@@ -2,6 +2,7 @@ import { createBrowserRouter } from 'react-router';
 import { RouterProvider } from 'react-router/dom';
 import { AppLayout } from './layout/AppLayout.tsx';
 import { Toasts } from './layout/Toasts.tsx';
+import { AddPluginPage } from './pages/add-plugin/AddPluginPage.tsx';
 import { HomePage } from './pages/home/HomePage.tsx';
 import { ManagePluginsPage } from './pages/manage-plugins/ManagePluginsPage.tsx';
 import { NotFoundPage } from './pages/NotFoundPage.tsx';
@@ -15,6 +16,7 @@ const router = createBrowserRouter([
     children: [
       { path: '/', element: <HomePage /> },
       { path: '/plugins', element: <ManagePluginsPage /> },
+      { path: '/plugins/new', element: <AddPluginPage /> },
       { path: '/plugins/:pluginId', element: <PluginPage /> },
       { path: '*', element: <NotFoundPage /> },
     ],

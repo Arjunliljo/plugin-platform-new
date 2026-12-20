@@ -1,5 +1,6 @@
 import type { PluginSummary } from '@platform/contract';
-import { Blocks, House, Plug } from 'lucide-react';
+import { Blocks, House, Plug, Plus } from 'lucide-react';
+import { Link } from 'react-router';
 import { PluginGlyph } from '../components/PluginGlyph.tsx';
 import { ThemeToggle } from '../theme/ThemeToggle.tsx';
 import styles from './Sidebar.module.css';
@@ -19,6 +20,15 @@ export function Sidebar({ plugins }: { plugins: PluginSummary[] }) {
       <SidebarLink to="/plugins" label="Manage plugins" icon={<Blocks size={16} />} />
       <div className={styles.group}>
         <h2>Plugins</h2>
+        <Link
+          to="/plugins/new"
+          viewTransition
+          className={styles.add}
+          title="Add a plugin"
+          aria-label="Add a plugin"
+        >
+          <Plus size={15} />
+        </Link>
       </div>
       {enabledPlugins.map((plugin) => (
         <SidebarLink

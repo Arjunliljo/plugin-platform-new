@@ -5,6 +5,11 @@ export function fetchPlugins(): Promise<PluginSummary[]> {
   return request('GET', '/api/plugins');
 }
 
+// Asks the server to look for plugin folders that were added while it runs.
+export function findNewPlugins(): Promise<PluginSummary[]> {
+  return request('POST', '/api/plugins/scan');
+}
+
 export function installPlugin(id: string): Promise<PluginSummary> {
   return request('POST', `/api/plugins/${id}/install`);
 }
