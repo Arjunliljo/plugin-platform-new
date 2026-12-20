@@ -1,0 +1,11 @@
+{
+  "manifestVersion": 1,
+  "id": "__ID__",
+  "name": "__NAME__",
+  "description": "A new plugin. Change this text in its manifest.json.",
+  "version": "1.0.0",
+  "backendEntry": "backend/index.ts",
+  "frontendEntry": "frontend/index.tsx",
+  "permissions": ["storage:read", "storage:write"],
+  "subscribedEvents": []
+}

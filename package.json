@@ -11,5 +11,8 @@
     "prisma@7.10.1": true,
     "@prisma/engines@7.10.1": true,
     "fsevents": false
+  },
+  "scripts": {
+    "new-plugin": "node scripts/new-plugin.js"
   }
 }
