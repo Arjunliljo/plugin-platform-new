@@ -11,6 +11,8 @@ export interface RegisteredPlugin {
   lastError: string | null;
   // null while the plugin is not enabled
   running: RunningPlugin | null;
+  // how often the start failed, see import-plugin.ts
+  failedStarts: number;
   // see run-in-order.ts
   lastChange: Promise<unknown>;
 }

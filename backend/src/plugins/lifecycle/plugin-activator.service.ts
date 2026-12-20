@@ -27,6 +27,7 @@ export class PluginActivatorService {
       // runSafely has written the reason to lastError and to the log already
       this.stop(plugin);
       plugin.status = 'failed';
+      plugin.failedStarts += 1; // so the next try reads the code again
     }
   }
 
@@ -41,7 +42,7 @@ export class PluginActivatorService {
     // Read it again, because somebody may have changed it since the server started.
     plugin.manifest = await this.loader.loadManifest(plugin.manifest.id);
     checkManifestVersion(plugin.manifest);
-    return this.loader.loadBackend(plugin.manifest);
+    return this.loader.loadBackend(plugin.manifest, plugin.failedStarts);
   }
 
   private start(plugin: RegisteredPlugin, backend: BackendPlugin): void {

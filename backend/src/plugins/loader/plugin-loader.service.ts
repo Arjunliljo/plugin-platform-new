@@ -1,9 +1,9 @@
 import { readdir } from 'node:fs/promises';
 import { join } from 'node:path';
-import { pathToFileURL } from 'node:url';
 import { Logger } from '@nestjs/common';
 import type { BackendPlugin, PluginManifest } from '@platform/contract';
 import { getErrorMessage } from '../../common/errors/get-error-message.ts';
+import { importPlugin } from './import-plugin.ts';
 import { readManifest } from './read-manifest.ts';
 
 export class PluginLoaderService {
@@ -24,9 +24,9 @@ export class PluginLoaderService {
   }
 
   // Called when a plugin is enabled. This is the first time code of the plugin runs.
-  async loadBackend(manifest: PluginManifest): Promise<BackendPlugin> {
+  async loadBackend(manifest: PluginManifest, attempt: number): Promise<BackendPlugin> {
     const file = join(this.pluginsDir, manifest.id, manifest.backendEntry);
-    const module: { default?: BackendPlugin } = await import(pathToFileURL(file).href);
+    const module = await importPlugin(file, attempt);
     if (!module.default) throw new Error(`${manifest.backendEntry} has no default export`);
     return module.default;
   }
