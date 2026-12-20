@@ -1,6 +1,7 @@
 import { Controller, Delete, Get, HttpCode, Param, Post } from '@nestjs/common';
 import type { PluginSummary } from '@platform/contract';
 import { PluginLifecycleService } from '../lifecycle/plugin-lifecycle.service.ts';
+import { PluginStartupService } from '../lifecycle/plugin-startup.service.ts';
 import { PluginRegistryService } from '../registry/plugin-registry.service.ts';
 import { toPluginSummary } from '../registry/to-plugin-summary.ts';
 
@@ -9,11 +10,19 @@ export class PluginsController {
   constructor(
     private readonly registry: PluginRegistryService,
     private readonly lifecycle: PluginLifecycleService,
+    private readonly startup: PluginStartupService,
   ) {}
 
   @Get()
   findAll(): PluginSummary[] {
     return this.registry.findAll().map(toPluginSummary);
+  }
+
+  // Looks for plugin folders that were added while the server runs. Answers with the new ones.
+  @Post('scan')
+  @HttpCode(200)
+  async scan(): Promise<PluginSummary[]> {
+    return (await this.startup.scan()).map(toPluginSummary);
   }
 
   @Post(':id/install')

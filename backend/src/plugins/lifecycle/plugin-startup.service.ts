@@ -1,11 +1,18 @@
-import { Injectable, type OnModuleInit } from '@nestjs/common';
+import { Injectable, Logger, type OnModuleInit } from '@nestjs/common';
 import { PluginLoaderService } from '../loader/plugin-loader.service.ts';
 import { PluginRegistryService } from '../registry/plugin-registry.service.ts';
-import { InstalledPluginsRepository } from '../repositories/installed-plugins.repository.ts';
+import type { RegisteredPlugin } from '../registry/registered-plugin.ts';
+import {
+  InstalledPluginsRepository,
+  type InstalledPluginRow,
+} from '../repositories/installed-plugins.repository.ts';
 import { PluginActivatorService } from './plugin-activator.service.ts';
+import { runInOrder } from './run-in-order.ts';
 
 @Injectable()
 export class PluginStartupService implements OnModuleInit {
+  private readonly logger = new Logger('PluginStartup');
+
   constructor(
     private readonly loader: PluginLoaderService,
     private readonly registry: PluginRegistryService,
@@ -15,19 +22,40 @@ export class PluginStartupService implements OnModuleInit {
 
   // Nest calls this once, when the server starts.
   async onModuleInit(): Promise<void> {
-    const manifests = await this.loader.loadManifests();
-    for (const manifest of manifests) this.registry.register(manifest);
-    await this.restoreInstalled();
+    await this.scan();
   }
 
-  // The status lives in memory. After a restart the database says what was installed.
-  private async restoreInstalled(): Promise<void> {
+  // Runs at server start, and again for POST /api/plugins/scan.
+  async scan(): Promise<RegisteredPlugin[]> {
+    const newPlugins = await this.registerNewPlugins();
     const rows = await this.installedPlugins.findAll();
-    for (const row of rows) {
-      const plugin = this.registry.find(row.id);
-      if (!plugin) continue;
-      plugin.status = 'disabled';
-      if (row.enabled) await this.activator.activate(plugin);
+    this.warnAboutMissingFolders(rows);
+
+    for (const plugin of newPlugins) {
+      const row = rows.find((item) => item.id === plugin.manifest.id);
+      if (row) await runInOrder(plugin, () => this.restore(plugin, row));
     }
+    return newPlugins;
+  }
+
+  // A plugin that is registered already is left alone, so a scan never disturbs a running plugin.
+  private async registerNewPlugins(): Promise<RegisteredPlugin[]> {
+    const manifests = await this.loader.loadManifests();
+    const newManifests = manifests.filter(({ id }) => !this.registry.find(id));
+    return newManifests.map((manifest) => this.registry.register(manifest));
+  }
+
+  private warnAboutMissingFolders(rows: InstalledPluginRow[]): void {
+    for (const { id } of rows) {
+      if (!this.registry.find(id)) {
+        this.logger.warn(`"${id}" is installed, but its folder is missing or broken`);
+      }
+    }
+  }
+
+  // The status lives in memory. The database says what was installed and what was switched on.
+  private async restore(plugin: RegisteredPlugin, row: InstalledPluginRow): Promise<void> {
+    plugin.status = 'disabled';
+    if (row.enabled) await this.activator.activate(plugin);
   }
 }
