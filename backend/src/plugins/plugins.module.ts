@@ -1,6 +1,7 @@
 import { resolve } from 'node:path';
 import { Module } from '@nestjs/common';
 import { DatabaseModule } from '../database/database.module.ts';
+import { EventBusService } from '../events/event-bus.service.ts';
 import { PluginsController } from './controllers/plugins.controller.ts';
 import { PluginActivatorService } from './lifecycle/plugin-activator.service.ts';
 import { PluginLifecycleService } from './lifecycle/plugin-lifecycle.service.ts';
@@ -16,6 +17,7 @@ import { PrismaPluginRecordsRepository } from './repositories/prisma/prisma-plug
   imports: [DatabaseModule],
   controllers: [PluginsController],
   providers: [
+    EventBusService,
     PluginRegistryService,
     PluginActivatorService,
     PluginLifecycleService,
