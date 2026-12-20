@@ -1,6 +1,7 @@
 import type { PluginSummary } from '@platform/contract';
 import { PluginGlyph } from '../../components/PluginGlyph.tsx';
 import { describeAccess } from './describe-access.ts';
+import { PluginActions } from './PluginActions.tsx';
 import styles from './PluginTable.module.css';
 
 export function PluginRow({ plugin }: { plugin: PluginSummary }) {
@@ -16,7 +17,9 @@ export function PluginRow({ plugin }: { plugin: PluginSummary }) {
       </td>
       <td className={styles.version}>{plugin.version}</td>
       <td className={styles.access}>{describeAccess(plugin)}</td>
-      <td className={styles.actions}>{plugin.status}</td>
+      <td className={styles.actions}>
+        <PluginActions plugin={plugin} />
+      </td>
     </tr>
   );
 }

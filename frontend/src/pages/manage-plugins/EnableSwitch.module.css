@@ -1,0 +1,41 @@
+.switch {
+  position: relative;
+  width: 2.125rem;
+  height: 1.25rem;
+  padding: 0;
+  border: 0;
+  border-radius: 1rem;
+  background: color-mix(in srgb, var(--muted) 55%, var(--background));
+}
+
+.switch:hover:enabled {
+  background: var(--muted);
+}
+
+.switch[aria-checked='true'] {
+  background: var(--accent);
+}
+
+/* knob */
+.switch::before {
+  position: absolute;
+  top: 0.125rem;
+  left: 0.125rem;
+  width: 1rem;
+  height: 1rem;
+  border-radius: 50%;
+  background: white;
+  transition: translate 180ms cubic-bezier(0.22, 1, 0.36, 1);
+  content: '';
+}
+
+.switch[aria-checked='true']::before {
+  translate: 0.875rem;
+}
+
+/* bigger click area */
+.switch::after {
+  position: absolute;
+  inset: -0.625rem;
+  content: '';
+}

@@ -10,7 +10,7 @@ export function PluginTable({ plugins }: { plugins: PluginSummary[] }) {
           <th>Plugin</th>
           <th>Version</th>
           <th>Allowed to</th>
-          <th>Status</th>
+          <th aria-label="Actions" />
         </tr>
       </thead>
       <tbody>

@@ -1,0 +1,15 @@
+.dialog {
+  text-align: left;
+  white-space: normal;
+}
+
+.dialog p {
+  margin: 0.375rem 0 1.5rem;
+  color: var(--muted);
+}
+
+.dialog footer {
+  display: flex;
+  justify-content: end;
+  gap: 0.5rem;
+}
