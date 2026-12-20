@@ -19,10 +19,12 @@
     "@types/express": "^5.0.6",
     "@types/node": "^24.19.5",
     "concurrently": "^10.1.0",
-    "typescript": "~6.0.0"
+    "typescript": "~6.0.0",
+    "vitest": "^5.1.2"
   },
   "scripts": {
     "build": "tsc -p tsconfig.build.json",
-    "dev": "npm run build && concurrently -k -n tsc,node \"tsc -p tsconfig.build.json -w --preserveWatchOutput\" \"node --watch --env-file=.env dist/main.js\""
+    "dev": "npm run build && concurrently -k -n tsc,node \"tsc -p tsconfig.build.json -w --preserveWatchOutput\" \"node --watch --env-file=.env dist/main.js\"",
+    "test": "vitest run"
   }
 }
