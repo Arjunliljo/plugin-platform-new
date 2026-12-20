@@ -1,13 +1,14 @@
 import { Controller, Get } from '@nestjs/common';
 import { PluginRegistryService } from '../registry/plugin-registry.service.ts';
-import type { RegisteredPlugin } from '../registry/registered-plugin.ts';
+import { toPluginSummary } from '../registry/to-plugin-summary.ts';
+import type { PluginSummary } from '@platform/contract';
 
 @Controller('plugins')
 export class PluginsController {
   constructor(private readonly registry: PluginRegistryService) {}
 
   @Get()
-  findAll(): RegisteredPlugin[] {
-    return this.registry.findAll();
+  findAll(): PluginSummary[] {
+    return this.registry.findAll().map(toPluginSummary);
   }
 }
