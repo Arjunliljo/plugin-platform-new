@@ -22,8 +22,8 @@ You need Node.js 24.12 or newer, and Docker or your own PostgreSQL.
 
 ```bash
 npm install
-cp backend/.env.example backend/.env
-docker compose up -d     # or put the address of your own database into backend/.env
+cp apps/backend/.env.example apps/backend/.env
+docker compose up -d     # or put the address of your own database into apps/backend/.env
 npm run db:migrate
 npm run db:seed          # installs both plugins and adds two notes
 npm run dev              # http://localhost:5173
@@ -40,9 +40,11 @@ npm run dev              # http://localhost:5173
 ## Folders
 
 ```
-contract/       What host and plugins agree on: manifest, context, errors
-backend/        NestJS host: registry, lifecycle, gateway, events, storage, health
-frontend/       React host: menu, plugin pages, Manage plugins
+apps/
+  backend/      NestJS host: registry, lifecycle, gateway, events, storage, health
+  frontend/     React host: menu, plugin pages, Manage plugins
+packages/
+  contract/     What host and plugins agree on: manifest, context, errors
 plugins/
   notes/        manifest.json, backend/, frontend/
   audit-trail/  manifest.json, backend/, frontend/

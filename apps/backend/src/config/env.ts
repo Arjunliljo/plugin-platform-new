@@ -10,7 +10,7 @@ export function getEnv(): Env {
   return {
     databaseUrl: readRequired('DATABASE_URL'),
     port: Number(process.env.PORT ?? 3000),
-    pluginsDir: resolve(process.env.PLUGINS_DIR ?? '../plugins'),
+    pluginsDir: resolve(process.env.PLUGINS_DIR ?? '../../plugins'),
   };
 }
 

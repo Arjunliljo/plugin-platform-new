@@ -1,14 +1,15 @@
 #!/usr/bin/env bash
 # Puts what the server needs into api.zip: the built host, the contract and the plugins.
 # Run it after `npm run build`. Beanstalk installs the dependencies itself.
-# .platform holds the script that gives the server swap space before that install.
 set -euo pipefail
 
-rm -f api.zip
+rm -rf api.zip .platform
 echo 'web: npm start -w backend' > Procfile
+# Beanstalk looks for its hooks in .platform/hooks. Ours gives the server swap space before that install.
+mkdir .platform && cp -R infra/server-hooks .platform/hooks
 zip --quiet --recurse-paths api.zip \
   Procfile .platform package.json package-lock.json \
-  contract plugins frontend/package.json \
-  backend/package.json backend/prisma.config.ts backend/prisma backend/dist \
+  packages/contract plugins apps/frontend/package.json \
+  apps/backend/package.json apps/backend/prisma.config.ts apps/backend/prisma apps/backend/dist \
   --exclude 'plugins/*/frontend/*'
-rm Procfile
+rm -r Procfile .platform

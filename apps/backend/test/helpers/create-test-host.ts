@@ -10,7 +10,7 @@ import { PluginLoaderService } from '../../src/plugins/loader/plugin-loader.serv
 import { PluginRegistryService } from '../../src/plugins/registry/plugin-registry.service.ts';
 import { InMemoryInstalledPlugins, InMemoryPluginRecords } from './in-memory-repositories.ts';
 
-const REAL_PLUGINS = resolve(import.meta.dirname, '../../../plugins');
+const REAL_PLUGINS = resolve(import.meta.dirname, '../../../../plugins');
 
 // The real services and the real plugins, only the database is replaced.
 // Pass `installed` of another host to simulate a restart.

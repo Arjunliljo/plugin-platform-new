@@ -1,6 +1,6 @@
 dist
 node_modules
 package-lock.json
-backend/src/database/generated
-backend/prisma/migrations
+apps/backend/src/database/generated
+apps/backend/prisma/migrations
 infra/stack.yml

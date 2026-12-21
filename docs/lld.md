@@ -2,7 +2,7 @@
 
 ## 1. Folders of the backend
 
-Each folder in `backend/src/plugins/` answers one question.
+Each folder in `apps/backend/src/plugins/` answers one question.
 
 | Folder          | Question                                       | Main file                                               |
 | --------------- | ---------------------------------------------- | ------------------------------------------------------- |

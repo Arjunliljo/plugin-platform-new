@@ -41,7 +41,7 @@ export default defineConfig(
   },
   { files: ['**/*.js'], languageOptions: { globals: globals.node } },
   {
-    files: ['{frontend,plugins}/**/*.{ts,tsx}'],
+    files: ['{apps/frontend,plugins}/**/*.{ts,tsx}'],
     ...reactHooks.configs.flat.recommended,
   },
   {

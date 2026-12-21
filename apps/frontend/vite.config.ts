@@ -5,11 +5,11 @@ import { defineConfig, type Plugin } from 'vite';
 // No CORS needed: the browser only talks to Vite, which passes /api on. CloudFront does the same on AWS.
 const proxy = { '/api': process.env.API_URL ?? 'http://localhost:3000' };
 
-// plugins/ is outside of frontend/, so Vite doesn't notice new folders there by itself.
+// plugins/ is outside of apps/frontend/, so Vite doesn't notice new folders there by itself.
 const watchNewPlugins: Plugin = {
   name: 'watch-new-plugins',
   configureServer(server) {
-    server.watcher.add(resolve(import.meta.dirname, '../plugins'));
+    server.watcher.add(resolve(import.meta.dirname, '../../plugins'));
   },
 };
 

@@ -27,7 +27,7 @@ flowchart LR
   Server --> DB[(PostgreSQL)]
 ```
 
-The host and the plugins both depend on `contract/`. They never depend on each other.
+The host and the plugins both depend on `packages/contract/`. They never depend on each other.
 
 ## 3. Actors
 
@@ -115,7 +115,7 @@ A plugin may import `@platform/contract`, `react` and its own files. It must not
 
 **Open/Closed:** a new feature is a new folder. The host is open for extension through the contract and closed for modification.
 
-**Dependency Inversion:** host and plugins depend on the interfaces in `contract/`. Inside the host, services depend on abstract repositories, and only `plugins.module.ts` connects them to Prisma.
+**Dependency Inversion:** host and plugins depend on the interfaces in `packages/contract/`. Inside the host, services depend on abstract repositories, and only `plugins.module.ts` connects them to Prisma.
 
 ## 5. Non-functional design
 
