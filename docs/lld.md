@@ -185,7 +185,7 @@ For the page of a new plugin, the dev server of Vite watches `plugins/`. In prod
 
 **Health.** The status is `ok`, `degraded` (a plugin failed, still 200) or `down` (no database, 503). A failed plugin does not give 503, because AWS would then restart a server that works.
 
-**Config and secrets.** `getEnv()` reads `DATABASE_URL`, `PORT` and `PLUGINS_DIR` and stops with a clear message if one is missing. The repository only contains `.env.example`.
+**Config and secrets.** `getEnv()` reads `DATABASE_URL`, `PORT` and `PLUGINS_DIR`. Without `DATABASE_URL` the server stops with a clear message. The other two have defaults. The repository only contains `.env.example`.
 
 ## 7. Tests
 

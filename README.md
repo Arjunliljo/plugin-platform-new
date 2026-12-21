@@ -7,7 +7,7 @@ Two plugins prove it:
 - **Notes** lists and creates short notes.
 - **Audit trail** records that a note was created and shows the last 20 events. Notes does not import it and does not know that it exists.
 
-**Live demo:** not deployed yet. The address appears in the summary of the first deployment, see [Deploy to AWS](#deploy-to-aws).
+**Live demo:** https://dat2g6fuxe65s.cloudfront.net
 
 ## Try it
 
