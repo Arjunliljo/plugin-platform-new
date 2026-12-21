@@ -9,6 +9,45 @@ Two plugins prove it:
 
 **Live demo:** https://dat2g6fuxe65s.cloudfront.net
 
+## Where to look first
+
+The whole design rests on two ideas.
+
+### 1. The contract
+
+[`packages/contract/`](packages/contract/src) is the only code that the host and the plugins share: about 120 lines of types. A plugin imports nothing else from the host.
+
+| File                                                             | What it defines                                                                                                  |
+| ---------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------- |
+| [`manifest.ts`](packages/contract/src/manifest.ts)               | The `manifest.json` of a plugin: id, version, entry files, permissions, events                                   |
+| [`backend-plugin.ts`](packages/contract/src/backend-plugin.ts)   | What the backend of a plugin exports (routes, event handlers), and the context it gets (storage, events, logger) |
+| [`frontend-plugin.ts`](packages/contract/src/frontend-plugin.ts) | What the page of a plugin receives: an `api` that calls its own routes                                           |
+| [`host-api.ts`](packages/contract/src/host-api.ts)               | What the host answers: a plugin with its status, and the shape of an error                                       |
+| [`plugin-error.ts`](packages/contract/src/plugin-error.ts)       | The error a plugin throws to refuse a request                                                                    |
+
+A plugin that follows it: [`plugins/notes/`](plugins/notes), with its [`manifest.json`](plugins/notes/manifest.json), [`backend/index.ts`](plugins/notes/backend/index.ts) and [`frontend/index.tsx`](plugins/notes/frontend/index.tsx).
+
+### 2. Installing a plugin
+
+A plugin is a folder. The host saves each decision in PostgreSQL first, and then changes what runs in memory.
+
+| Step      | Status after it | What the host does                                                                                              |
+| --------- | --------------- | --------------------------------------------------------------------------------------------------------------- |
+| Found     | `available`     | Reads `manifest.json` and lists the plugin. No code of the plugin runs.                                         |
+| Install   | `disabled`      | Saves a row in `installed_plugins`. Still no code of the plugin runs.                                           |
+| Enable    | `enabled`       | Loads the code, gives it a context and connects its event handlers. The plugin gets its menu entry and its API. |
+| Disable   | `disabled`      | Disconnects the event handlers and drops the code.                                                              |
+| Uninstall | `available`     | Deletes the row and the data of the plugin. Only a disabled plugin can be uninstalled.                          |
+
+| Where                                                 | File                                                                                            |
+| ----------------------------------------------------- | ----------------------------------------------------------------------------------------------- |
+| The four operations                                   | [`plugin-lifecycle.service.ts`](apps/backend/src/plugins/lifecycle/plugin-lifecycle.service.ts) |
+| Their routes, such as `POST /api/plugins/:id/install` | [`plugins.controller.ts`](apps/backend/src/plugins/controllers/plugins.controller.ts)           |
+| Loading and starting the code                         | [`plugin-activator.service.ts`](apps/backend/src/plugins/lifecycle/plugin-activator.service.ts) |
+| The buttons                                           | [`manage-plugins/`](apps/frontend/src/pages/manage-plugins)                                     |
+
+The [high-level design](docs/hld.md#lifecycle) has the state diagram, also for a plugin that fails to start.
+
 ## Try it
 
 1. Open **Notes** and add a note.
